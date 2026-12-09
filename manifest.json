@@ -1,0 +1,9 @@
+{
+  "name": "APTIS Listening Mastery — Test 6–17",
+  "short_name": "APTIS T6-17",
+  "description": "Luyện nghe APTIS thuần thục từng Part (Test 6–17, 12 đề, 4 bước thực chất, dịch song ngữ, mẹo ghi nhớ & sổ từ vựng)",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#2563eb"
+}
