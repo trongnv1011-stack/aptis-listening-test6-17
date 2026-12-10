@@ -970,18 +970,18 @@
 
       const testBar = `
         <div class="card" style="padding:10px 12px;gap:8px">
-          <div class="row between wrap">
-            <div class="scroll-x" style="flex:1;min-width:0">
-              ${[6,7,8,9,10,11,12,13,14,15,16,17].map(t => {
-                const done = !!state.step1Submitted[ptKey(state.part, t)];
-                return `<button class="btn ${state.testNum===t?'btn-active':(done?'btn-success':'')}" onclick="switchTest(${t})">${done?'✓ ':''}Test ${t}</button>`;
-              }).join('')}
+          <div class="row wrap" style="gap:6px">
+            ${[6,7,8,9,10,11,12,13,14,15,16,17].map(t => {
+              const done = !!state.step1Submitted[ptKey(state.part, t)];
+              return `<button class="btn ${state.testNum===t?'btn-active':(done?'btn-success':'')}" style="padding:6px 10px" onclick="switchTest(${t})">${done?'✓ ':''}Test ${t}</button>`;
+            }).join('')}
+          </div>
+          <div class="row between wrap" style="gap:6px;padding-top:4px;border-top:1px solid var(--border)">
+            <div class="row wrap" style="gap:6px">
+              ${[[1,'B1 · Thi thật (2 lượt)'],[2,'B2 · Soát lại'],[3,'B3 · Dịch & Nạp từ'],[4,'B4 · Shadowing']]
+                .map(([s,lbl]) => `<button class="btn ${state.step===s?'btn-active':''}" onclick="switchStep(${s})">${lbl}</button>`).join('')}
             </div>
             <button class="btn" style="color:var(--error);padding:6px 9px" onclick="resetCurrentTest()" title="Làm lại riêng Test ${state.testNum} Part ${state.part}">↺ Làm lại Test ${state.testNum}</button>
-          </div>
-          <div class="scroll-x">
-            ${[[1,'B1 · Thi thật (2 lượt)'],[2,'B2 · Soát lại'],[3,'B3 · Dịch & Nạp từ'],[4,'B4 · Shadowing']]
-              .map(([s,lbl]) => `<button class="btn ${state.step===s?'btn-active':''}" onclick="switchStep(${s})">${lbl}</button>`).join('')}
           </div>
         </div>
       `;
@@ -1205,9 +1205,9 @@
             <button class="btn ${state.drillFilter==='todo'?'btn-active':''}" onclick="state.drillFilter='todo'; renderMain()">🔁 Chưa thuộc</button>
             <button class="btn ${state.drillFilter==='done'?'btn-active':''}" onclick="state.drillFilter='done'; renderMain()">✓ Đã thuộc</button>
           </div>
-          <div class="scroll-x">
-            <button class="btn ${state.drillTestFilter===0?'btn-active':''}" onclick="state.drillTestFilter=0; renderMain()">Cả 12 đề (6–17)</button>
-            ${[6,7,8,9,10,11,12,13,14,15,16,17].map(t=>`<button class="btn ${state.drillTestFilter===t?'btn-active':''}" onclick="state.drillTestFilter=${t}; renderMain()">Test ${t}</button>`).join('')}
+          <div class="row wrap" style="gap:6px">
+            <button class="btn ${state.drillTestFilter===0?'btn-active':''}" style="padding:6px 10px" onclick="state.drillTestFilter=0; renderMain()">Cả 12 đề (6–17)</button>
+            ${[6,7,8,9,10,11,12,13,14,15,16,17].map(t=>`<button class="btn ${state.drillTestFilter===t?'btn-active':''}" style="padding:6px 10px" onclick="state.drillTestFilter=${t}; renderMain()">Test ${t}</button>`).join('')}
           </div>
         </div>
       `;
